@@ -125,7 +125,7 @@ export const testimonials = [
     author: 'Hamza',
     role: 'Owner, Koket Bakery',
     project: 'Koket Bakery',
-    projectHref: 'https://koket-bakery.com/',
+    projectHref: 'https://koket-delivery-frontend-sa8p.vercel.app/',
   },
 ] as const;
 
@@ -143,7 +143,7 @@ export const projects = [
       'Responsive design with Tailwind CSS',
     ],
     stack: 'Next.js, Node.js, TypeScript, MongoDB, Tailwind',
-    href: 'https://koket-bakery.com/',
+    href: 'https://koket-delivery-frontend-sa8p.vercel.app/',
     imageUrl: '/koket.png',
     placeholderColor: 'from-primary/20 to-primary/5',
   },
