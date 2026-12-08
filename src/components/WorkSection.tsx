@@ -132,48 +132,65 @@ export const WorkSection = () => {
             transition={layoutTransition}
             className="group featured-card relative overflow-hidden rounded-2xl border border-[#e8e8e8] dark:border-white/10 bg-white dark:bg-white/5 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] transition-all duration-300 sm:col-span-2 lg:col-span-3 hover:border-[var(--accent-bar)]/30 hover:shadow-[0_24px_48px_-12px_rgba(13,148,136,0.15)]"
           >
-            <button
-              type="button"
-              onClick={() => setFeatured(featured)}
-              className="flex flex-col lg:flex-row lg:min-h-[280px] w-full text-left cursor-pointer"
-            >
-              <div className="relative h-52 w-full overflow-hidden bg-[#f5f5f5] dark:bg-white/5 lg:h-auto lg:w-[48%]">
-                {featured.imageUrl ? (
-                  <img
-                    src={featured.imageUrl}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <div
-                    className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${featured.placeholderColor}`}
-                  >
-                    <span className="font-display text-5xl font-bold text-[#2a2a2a]/20 dark:text-white/20">
-                      {featured.name.charAt(0)}
+            {(() => {
+              const hasLink = Boolean(featured.href && featured.href !== '#');
+              const Tag = hasLink ? 'a' : 'div';
+              const linkProps = hasLink
+                ? {
+                    href: featured.href,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  }
+                : {};
+
+              return (
+                <Tag
+                  {...linkProps}
+                  className={`flex flex-col lg:flex-row lg:min-h-[280px] w-full text-left ${
+                    hasLink ? 'cursor-pointer' : ''
+                  }`}
+                >
+                  <div className="relative h-52 w-full overflow-hidden bg-[#f5f5f5] dark:bg-white/5 lg:h-auto lg:w-[48%]">
+                    {featured.imageUrl ? (
+                      <img
+                        src={featured.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${featured.placeholderColor}`}
+                      >
+                        <span className="font-display text-5xl font-bold text-[#2a2a2a]/20 dark:text-white/20">
+                          {featured.name.charAt(0)}
+                        </span>
+                      </div>
+                    )}
+                    <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 dark:bg-white/10 text-sm font-bold text-[var(--accent-bar)] shadow-soft backdrop-blur-sm">
+                      {String(featuredIndex + 1).padStart(2, '0')}
                     </span>
                   </div>
-                )}
-                <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 dark:bg-white/10 text-sm font-bold text-[var(--accent-bar)] shadow-soft backdrop-blur-sm">
-                  {String(featuredIndex + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <div className="relative flex flex-1 flex-col justify-center border-t-4 border-[var(--accent-bar)] bg-white dark:bg-white/5 p-6 lg:border-t-0 lg:border-l-4 lg:p-8">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent-bar)]">
-                  {featured.stack}
-                </p>
-                <h3 className="font-display text-2xl font-bold text-[#2a2a2a] dark:text-white lg:text-3xl">
-                  {featured.name}
-                </h3>
-                <p className="mt-3 text-sm leading-[1.6] text-[#2a2a2a]/75 dark:text-gray-200">
-                  {featured.context}
-                </p>
-                <span className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-medium text-[var(--accent-bar)]">
-                  View project
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </button>
+                  <div className="relative flex flex-1 flex-col justify-center border-t-4 border-[var(--accent-bar)] bg-white dark:bg-white/5 p-6 lg:border-t-0 lg:border-l-4 lg:p-8">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent-bar)]">
+                      {featured.stack}
+                    </p>
+                    <h3 className="font-display text-2xl font-bold text-[#2a2a2a] dark:text-white lg:text-3xl">
+                      {featured.name}
+                    </h3>
+                    <p className="mt-3 text-sm leading-[1.6] text-[#2a2a2a]/75 dark:text-gray-200">
+                      {featured.context}
+                    </p>
+                    {hasLink && (
+                      <span className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-medium text-[var(--accent-bar)]">
+                        View project
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    )}
+                  </div>
+                </Tag>
+              );
+            })()}
 
             {/* Expanded detail   always visible for featured */}
             <div className="border-t border-[#e8e8e8] dark:border-white/10">
